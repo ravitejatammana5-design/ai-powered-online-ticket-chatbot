@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entertainment - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Entertainment Page Specific Styles */
+        .entertainment-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('https://images.unsplash.com/photo-1603190287605-e6ade32fa852?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .category-tabs {
+            margin: 40px 0;
+        }
+        
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 12px 20px;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-btn i {
+            margin-right: 8px;
+        }
+        
+        .category-btn.active {
+            background-color: var(--saffron);
+            color: var(--white);
+            border-color: var(--saffron);
+        }
+        
+        .category-content {
+            display: none;
+        }
+        
+        .category-content.active {
+            display: block;
+        }
+        
+        .entertainment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .entertainment-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .entertainment-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .entertainment-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .entertainment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .entertainment-card:hover .entertainment-image img {
+            transform: scale(1.1);
+        }
+        
+        .entertainment-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--saffron);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .entertainment-details {
+            padding: 20px;
+        }
+        
+        .entertainment-title {
+            margin-bottom: 10px;
+        }
+        
+        .entertainment-title h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+        
+        .entertainment-location {
+            display: flex;
+            align-items: center;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .entertainment-location i {
+            color: var(--saffron);
+            margin-right: 5px;
+        }
+        
+        .entertainment-info {
+            margin: 15px 0;
+        }
+        
+        .entertainment-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .entertainment-info p i {
+            color: var(--saffron);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .entertainment-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price {
+            font-weight: 600;
+            color: var(--saffron);
+        }
+        
+        .venue-info {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .venue-info h3 {
+            margin-bottom: 15px;
+        }
+        
+        .venue-info p {
+            margin-bottom: 15px;
+            color: var(--medium-gray);
+        }
+        
+        .venue-info ul {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+        
+        .venue-info ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .venue-info ul li i {
+            color: var(--saffron);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .theme-parks-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .theme-park-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .theme-park-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .theme-park-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .theme-park-details {
+            padding: 20px;
+        }
+        
+        .theme-park-title {
+            margin-bottom: 15px;
+        }
+        
+        .theme-park-title h3 {
+            margin: 0 0 5px 0;
+        }
+        
+        .theme-park-location {
+            display: flex;
+            align-items: center;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .theme-park-location i {
+            color: var(--saffron);
+            margin-right: 5px;
+        }
+        
+        .theme-park-info {
+            margin: 15px 0;
+        }
+        
+        .theme-park-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: var(--medium-gray);
+        }
+        
+        .theme-park-info p i {
+            color: var(--saffron);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .cultural-events {
+            margin-top: 30px;
+        }
+        
+        .cultural-events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .cultural-event-card {
+            display: flex;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .cultural-event-image {
+            flex: 0 0 120px;
+            overflow: hidden;
+        }
+        
+        .cultural-event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cultural-event-details {
+            flex: 1;
+            padding: 15px;
+        }
+        
+        .cultural-event-title h4 {
+            margin: 0 0 5px 0;
+        }
+        
+        .cultural-event-date {
+            color: var(--saffron);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .cultural-event-venue {
+            display: flex;
+            align-items: center;
+            color: var(--medium-gray);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        
+        .cultural-event-venue i {
+            color: var(--saffron);
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .category-nav {
+                flex-wrap: wrap;
+            }
+            
+            .category-btn {
+                flex: 1 0 calc(50% - 10px);
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .cultural-event-card {
+                flex-direction: column;
+            }
+            
+            .cultural-event-image {
+                flex: 0 0 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Entertainment Header -->
+    <section class="entertainment-header">
+        <div class="container">
+            <h1>Entertainment & Cultural Experiences</h1>
+            <p>Discover movies, shows, sports events, theme parks, and cultural performances across India</p>
+        </div>
+    </section>
+
+    <!-- Category Tabs Section -->
+    <section class="category-tabs">
+        <div class="container">
+            <div class="category-nav">
+                <button class="category-btn active" data-category="movies">
+                    <i class="fas fa-film"></i> Movies
+                </button>
+                <button class="category-btn" data-category="concerts">
+                    <i class="fas fa-music"></i> Concerts & Shows
+                </button>
+                <button class="category-btn" data-category="sports">
+                    <i class="fas fa-futbol"></i> Sports Events
+                </button>
+                <button class="category-btn" data-category="theme-parks">
+                    <i class="fas fa-ticket-alt"></i> Theme Parks
+                </button>
+                <button class="category-btn" data-category="cultural">
+                    <i class="fas fa-theater-masks"></i> Cultural Events
+                </button>
+            </div>
+
+            <!-- Movies Tab -->
+            <div class="category-content active" id="movies-content">
+                <h2 class="section-title">Current Movie Releases</h2>
+                <div class="entertainment-grid">
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/action film.jpg" alt="Movie 1">
+                            <span class="entertainment-badge">New Release</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>MIRAI</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> PVR Cinemas, Multiple Locations
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 2h 35min | Hindi, English</p>
+                                <p><i class="fas fa-star"></i> Action, Adventure, Drama</p>
+                                <p><i class="fas fa-calendar-alt"></i> Now Showing</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹250 - ₹450</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/drama film.jpg" alt="Movie 2">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Hi Nanna</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> INOX, Multiple Locations
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 2h 15min | Hindi, Tamil</p>
+                                <p><i class="fas fa-star"></i> Drama, Historical</p>
+                                <p><i class="fas fa-calendar-alt"></i> Now Showing</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹200 - ₹400</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/romance film.jpg" alt="Movie 3">
+                            <span class="entertainment-badge">Coming Soon</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>8 vasanthalu</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> Cinepolis, Multiple Locations
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 2h 45min | Hindi, English</p>
+                                <p><i class="fas fa-star"></i> Romance, Historical</p>
+                                <p><i class="fas fa-calendar-alt"></i> Releasing Next Week</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹300 - ₹500</span>
+                                <a href="#" class="btn btn-outline">Pre-book</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/advenrure film.jpg" alt="Movie 4">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>kanthara chapter 1</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> PVR Cinemas, Multiple Locations
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 2h 10min | Hindi, Telugu</p>
+                                <p><i class="fas fa-star"></i> Adventure, Comedy</p>
+                                <p><i class="fas fa-calendar-alt"></i> Now Showing</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹250 - ₹450</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-info">
+                    <h3>Theater Information</h3>
+                    <p>Our platform is integrated with major cinema chains across India for seamless movie ticket booking. Benefits include:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Real-time seat availability and show timings</li>
+                        <li><i class="fas fa-check-circle"></i> Secure payment gateway with multiple options</li>
+                        <li><i class="fas fa-check-circle"></i> E-ticket delivery directly to your email and mobile</li>
+                        <li><i class="fas fa-check-circle"></i> Food and beverage pre-ordering</li>
+                        <li><i class="fas fa-check-circle"></i> Special discounts and offers for members</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Concerts Tab -->
+            <div class="category-content" id="concerts-content">
+                <h2 class="section-title">Upcoming Concerts & Shows</h2>
+                <div class="entertainment-grid">
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/arjith singh.jpg" alt="Concert 1">
+                            <span class="entertainment-badge">Featured</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Arijit Singh Live</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> Jawaharlal Nehru Stadium, Delhi
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 7:00 PM onwards</p>
+                                <p><i class="fas fa-music"></i> Bollywood, Pop</p>
+                                <p><i class="fas fa-calendar-alt"></i> 15 December 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹1,500 - ₹5,000</span>
+                                <a href="#" class="btn btn-outline">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/Sunburn Festival.jpg" alt="Concert 2">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Sunburn Festival</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> Vagator Beach, Goa
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 4:00 PM - 10:00 PM</p>
+                                <p><i class="fas fa-music"></i> EDM, Trance</p>
+                                <p><i class="fas fa-calendar-alt"></i> 28-30 December 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹3,000 - ₹12,000</span>
+                                <a href="#" class="btn btn-outline">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Concert 3">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Comedy Night with Vir Das</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> The Comedy Store, Mumbai
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 8:00 PM onwards</p>
+                                <p><i class="fas fa-theater-masks"></i> Stand-up Comedy</p>
+                                <p><i class="fas fa-calendar-alt"></i> 10 November 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹800 - ₹2,000</span>
+                                <a href="#" class="btn btn-outline">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Concert 4">
+                            <span class="entertainment-badge">Limited Seats</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>A.R. Rahman Live in Concert</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> MMRDA Grounds, Mumbai
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 6:30 PM onwards</p>
+                                <p><i class="fas fa-music"></i> Bollywood, Classical Fusion</p>
+                                <p><i class="fas fa-calendar-alt"></i> 25 November 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹2,000 - ₹7,500</span>
+                                <a href="#" class="btn btn-outline">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sports Tab -->
+            <div class="category-content" id="sports-content">
+                <h2 class="section-title">Upcoming Sports Events</h2>
+                <div class="entertainment-grid">
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Cricket Match">
+                            <span class="entertainment-badge">International</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>India vs Australia T20</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> M. Chinnaswamy Stadium, Bangalore
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 7:00 PM onwards</p>
+                                <p><i class="fas fa-futbol"></i> Cricket - T20 International</p>
+                                <p><i class="fas fa-calendar-alt"></i> 12 November 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹1,000 - ₹5,000</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Football Match">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>ISL: Mumbai City FC vs Bengaluru FC</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> Mumbai Football Arena, Mumbai
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 7:30 PM onwards</p>
+                                <p><i class="fas fa-futbol"></i> Football - Indian Super League</p>
+                                <p><i class="fas fa-calendar-alt"></i> 18 November 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹300 - ₹1,500</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/kabaddi.jpg" alt="Kabaddi Match">
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Pro Kabaddi League: Patna Pirates vs Telugu Titans</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> Gachibowli Indoor Stadium, Hyderabad
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> 8:00 PM onwards</p>
+                                <p><i class="fas fa-running"></i> Kabaddi - Pro Kabaddi League</p>
+                                <p><i class="fas fa-calendar-alt"></i> 5 December 2023</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹200 - ₹1,000</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="entertainment-card">
+                        <div class="entertainment-image">
+                            <img src="images/tennis stadium.jpg" alt="Tennis Match">
+                            <span class="entertainment-badge">International</span>
+                        </div>
+                        <div class="entertainment-details">
+                            <div class="entertainment-title">
+                                <h3>Chennai Open Tennis Tournament</h3>
+                                <div class="entertainment-location">
+                                    <i class="fas fa-map-marker-alt"></i> SDAT Tennis Stadium, Chennai
+                                </div>
+                            </div>
+                            <div class="entertainment-info">
+                                <p><i class="fas fa-clock"></i> Multiple sessions daily</p>
+                                <p><i class="fas fa-table-tennis"></i> Tennis - ATP 250 Series</p>
+                                <p><i class="fas fa-calendar-alt"></i> 1-7 January 2024</p>
+                            </div>
+                            <div class="entertainment-price">
+                                <span class="price">₹500 - ₹3,000</span>
+                                <a href="#" class="btn btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Parks Tab -->
+            <div class="category-content" id="theme-parks-content">
+                <h2 class="section-title">Popular Theme Parks in India</h2>
+                <div class="theme-parks-info">
+                    <div class="theme-park-card">
+                        <div class="theme-park-image">
+                            <img src="https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Wonderla">
+                        </div>
+                        <div class="theme-park-details">
+                            <div class="theme-park-title">
+                                <h3>Wonderla</h3>
+                                <div class="theme-park-location">
+                                    <i class="fas fa-map-marker-alt"></i> Bangalore, Kochi, Hyderabad
+                                </div>
+                            </div>
+                            <div class="theme-park-info">
+                                <p><i class="fas fa-clock"></i> 11:00 AM - 6:00 PM</p>
+                                <p><i class="fas fa-ticket-alt"></i> Entry Fee: ₹900 - ₹1,200</p>
+                                <p><i class="fas fa-water"></i> 30+ Rides & Water Attractions</p>
+                                <p><i class="fas fa-utensils"></i> Food courts and restaurants available</p>
+                            </div>
+                            <a href="#" class="btn btn-primary">Book Tickets</a>
+                        </div>
+                    </div>
+
+                    <div class="theme-park-card">
+                        <div class="theme-park-image">
+                            <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Imagica">
+                        </div>
+                        <div class="theme-park-details">
+                            <div class="theme-park-title">
+                                <h3>Imagica</h3>
+                                <div class="theme-park-location">
+                                    <i class="fas fa-map-marker-alt"></i> Khopoli, Maharashtra
+                                </div>
+                            </div>
+                            <div class="theme-park-info">
+                                <p><i class="fas fa-clock"></i> 10:30 AM - 7:30 PM</p>
+                                <p><i class="fas fa-ticket-alt"></i> Entry Fee: ₹999 - ₹1,799</p>
+                                <p><i class="fas fa-water"></i> Theme Park, Water Park & Snow Park</p>
+                                <p><i class="fas fa-utensils"></i> Multiple dining options available</p>
+                            </div>
+                            <a href="#" class="btn btn-primary">Book Tickets</a>
+                        </div>
+                    </div>
+
+                    <div class="theme-park-card">
+                        <div class="theme-park-image">
+                            <img src="images/EsselWorld & Water Kingdom.jpg" alt="EsselWorld">
+                        </div>
+                        <div class="theme-park-details">
+                            <div class="theme-park-title">
+                                <h3>EsselWorld & Water Kingdom</h3>
+                                <div class="theme-park-location">
+                                    <i class="fas fa-map-marker-alt"></i> Gorai, Mumbai
+                                </div>
+                            </div>
+                            <div class="theme-park-info">
+                                <p><i class="fas fa-clock"></i> 10:00 AM - 7:00 PM</p>
+                                <p><i class="fas fa-ticket-alt"></i> Entry Fee: ₹899 - ₹1,499</p>
+                                <p><i class="fas fa-water"></i> 25+ Rides & 30+ Water Attractions</p>
+                                <p><i class="fas fa-utensils"></i> Food courts and restaurants available</p>
+                            </div>
+                            <a href="#" class="btn btn-primary">Book Tickets</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cultural Events Tab -->
+            <div class="category-content" id="cultural-content">
+                <h2 class="section-title">Cultural Events & Performances</h2>
+                
+                <div class="cultural-events">
+                    <h3>Classical Music & Dance</h3>
+                    <div class="cultural-events-grid">
+                        <div class="cultural-event-card">
+                            <div class="cultural-event-image">
+                                <img src="images/Bharatanatyam by Malavika Sarukkai.png" alt="Bharatanatyam">
+                            </div>
+                            <div class="cultural-event-details">
+                                <div class="cultural-event-title">
+                                    <h4>Bharatanatyam by Malavika Sarukkai</h4>
+                                </div>
+                                <div class="cultural-event-date">
+                                    <i class="fas fa-calendar-alt"></i> 18 November 2023
+                                </div>
+                                <div class="cultural-event-venue">
+                                    <i class="fas fa-map-marker-alt"></i> Kamani Auditorium, Delhi
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+
+                        <div class="cultural-event-card">
+                            <div class="cultural-event-image">
+                                <img src="images/Sitar Recital by Anoushka Shankar.jpg" alt="Sitar Recital">
+                            </div>
+                            <div class="cultural-event-details">
+                                <div class="cultural-event-title">
+                                    <h4>Sitar Recital by Anoushka Shankar</h4>
+                                </div>
+                                <div class="cultural-event-date">
+                                    <i class="fas fa-calendar-alt"></i> 25 November 2023
+                                </div>
+                                <div class="cultural-event-venue">
+                                    <i class="fas fa-map-marker-alt"></i> NCPA, Mumbai
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline">Book Tickets</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cultural-events">
+                    <h3>Festivals & Celebrations</h3>
+                    <div class="cultural-events-grid">
+                        <div class="cultural-event-card">
+                            <div class="cultural-event-image">
+                                <img src="images/Diwali Festival Celebration.jpg" alt="Diwali Festival">
+                            </div>
+                            <div class="cultural-event-details">
+                                <div class="cultural-event-title">
+                                    <h4>Diwali Festival Celebration</h4>
+                                </div>
+                                <div class="cultural-event-date">
+                                    <i class="fas fa-calendar-alt"></i> 12 November 2023
+                                </div>
+                                <div class="cultural-event-venue">
+                                    <i class="fas fa-map-marker-alt"></i> Various Locations Across India
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline">View Events</a>
+                            </div>
+                        </div>
+
+                        <div class="cultural-event-card">
+                            <div class="cultural-event-image">
+                                <img src="images/Pushkar Camel Fair.jpg" alt="Holi Festival">
+                            </div>
+                            <div class="cultural-event-details">
+                                <div class="cultural-event-title">
+                                    <h4>Pushkar Camel Fair</h4>
+                                </div>
+                                <div class="cultural-event-date">
+                                    <i class="fas fa-calendar-alt"></i> 20-28 November 2023
+                                </div>
+                                <div class="cultural-event-venue">
+                                    <i class="fas fa-map-marker-alt"></i> Pushkar, Rajasthan
+                                </div>
+                                <a href="#" class="btn btn-sm btn-outline">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant Floating Button -->
+    <div class="voice-assistant-floating">
+        <button id="voice-assistant-btn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-assistant-popup">
+            <div class="voice-assistant-header">
+                <h3>AI Voice Assistant</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="voice-assistant-body">
+                <div class="voice-messages">
+                    <div class="assistant-message">
+                        <p>Hello! I'm your Heritage Travel Assistant. How can I help you plan your journey through India?</p>
+                    </div>
+                </div>
+                <div class="voice-input">
+                    <button id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Hold to speak</span>
+                    </button>
+                    <input type="text" placeholder="Type your message..." id="text-input">
+                    <button id="send-text">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking-generator.js"></script>
+    <script>
+        // Entertainment Page Specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category Navigation
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const categoryContents = document.querySelectorAll('.category-content');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and contents
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    categoryContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding category content
+                    const categoryId = this.getAttribute('data-category');
+                    document.getElementById(categoryId + '-content').classList.add('active');
+                });
+            });
+            
+            // Booking Actions with instant booking ID generation
+            const bookButtons = document.querySelectorAll('.entertainment-card .btn, .theme-park-card .btn, .cultural-event-card .btn');
+            
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const card = this.closest('.entertainment-card, .theme-park-card, .cultural-event-card');
+                    const title = card.querySelector('h3, h4').textContent;
+                    const price = card.querySelector('.price')?.textContent.replace('₹', '').trim() || '500';
+                    const categoryContent = card.closest('.category-content');
+                    const categoryId = categoryContent.id;
+                    
+                    // Determine booking type based on category
+                    let bookingType;
+                    if (categoryId.includes('movies')) {
+                        bookingType = 'ENTERTAINMENT_MOVIE';
+                    } else if (categoryId.includes('concerts')) {
+                        bookingType = 'ENTERTAINMENT_CONCERT';
+                    } else if (categoryId.includes('sports')) {
+                        bookingType = 'ENTERTAINMENT_SPORTS';
+                    } else if (categoryId.includes('theme-parks')) {
+                        bookingType = 'ENTERTAINMENT_THEME';
+                    } else if (categoryId.includes('cultural')) {
+                        bookingType = 'ENTERTAINMENT_CULTURAL';
+                    } else {
+                        bookingType = 'ENTERTAINMENT_GENERAL';
+                    }
+                    
+                    // Create booking data
+                    const bookingData = {
+                        type: bookingType,
+                        destination: title.substring(0, 4).toUpperCase(),
+                        date: new Date().toISOString().split('T')[0],
+                        timeSlot: '7:00 PM',
+                        visitors: {
+                            adults: 2,
+                            children: 0,
+                            seniors: 0
+                        },
+                        amount: price,
+                        currency: 'INR',
+                        customerName: 'Demo User',
+                        customerEmail: 'user@example.com',
+                        customerPhone: '+91 98765 43210',
+                        status: 'CONFIRMED'
+                    };
+                    
+                    // Create booking and redirect to confirmation page
+                     try {
+                         const booking = createBooking(bookingData);
+                         const qrCodeUrl = generateQRCodeUrl(booking.id);
+                         window.location.href = `booking-confirmation.html?id=${encodeURIComponent(booking.id)}`;
+                     } catch (error) {
+                         console.error('Booking error:', error);
+                         alert(`Booking failed: ${error.message}`);
+                     }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

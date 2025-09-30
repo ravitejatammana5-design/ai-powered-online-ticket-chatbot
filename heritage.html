@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Sites - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Heritage Sites Page Specific Styles */
+        .heritage-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('images/heritage-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .filter-section {
+            background-color: var(--light-gray);
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+        
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-group label {
+            margin-right: 10px;
+            font-weight: 500;
+        }
+        
+        .filter-group select {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .heritage-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .heritage-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .heritage-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .heritage-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .heritage-card:hover .heritage-image img {
+            transform: scale(1.1);
+        }
+        
+        .unesco-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--saffron);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .heritage-details {
+            padding: 20px;
+        }
+        
+        .heritage-details h3 {
+            margin-bottom: 10px;
+        }
+        
+        .heritage-info {
+            margin-bottom: 15px;
+        }
+        
+        .heritage-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .heritage-info p i {
+            color: var(--saffron);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .heritage-description {
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+        
+        .heritage-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .map-section {
+            margin-bottom: 60px;
+        }
+        
+        .map-container {
+            height: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        #heritage-map {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-group label {
+                margin-bottom: 5px;
+            }
+            
+            .filter-group select {
+                width: 100%;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Heritage Header -->
+    <section class="heritage-header">
+        <div class="container">
+            <h1>Explore India's Rich Heritage</h1>
+            <p>Discover ancient monuments, UNESCO World Heritage sites, and cultural landmarks across India</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="state-filter">State:</label>
+                    <select id="state-filter">
+                        <option value="all">All States</option>
+                        <option value="uttar-pradesh">Uttar Pradesh</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="telangana">Telangana</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="madhya-pradesh">Madhya Pradesh</option>
+                        <option value="odisha">Odisha</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="unesco-filter">UNESCO Status:</label>
+                    <select id="unesco-filter">
+                        <option value="all">All Sites</option>
+                        <option value="unesco">UNESCO World Heritage</option>
+                        <option value="non-unesco">Non-UNESCO Sites</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="monument-filter">Monument Type:</label>
+                    <select id="monument-filter">
+                        <option value="all">All Types</option>
+                        <option value="fort">Forts</option>
+                        <option value="temple">Temples</option>
+                        <option value="palace">Palaces</option>
+                        <option value="tomb">Tombs & Mausoleums</option>
+                        <option value="cave">Cave Monuments</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-filter">Price Range:</label>
+                    <select id="price-filter">
+                        <option value="all">All Prices</option>
+                        <option value="low">Under ₹100</option>
+                        <option value="medium">₹100 - ₹500</option>
+                        <option value="high">Above ₹500</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Sites Grid -->
+    <section class="heritage-sites">
+        <div class="container">
+            <div class="heritage-grid">
+                <!-- Taj Mahal -->
+                <div class="heritage-card" id="taj-mahal">
+                    <div class="heritage-image">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Taj Mahal">
+                        <div class="unesco-badge">UNESCO</div>
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Taj Mahal</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Agra, Uttar Pradesh</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹1,100 for foreigners, ₹50 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 6:00 AM - 6:30 PM (Closed on Fridays)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: October to March</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>The Taj Mahal is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favorite wife, Mumtaz Mahal.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary book-now-btn" data-type="HERITAGE" data-destination="TAJM">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Red Fort -->
+                <div class="heritage-card" id="red-fort">
+                    <div class="heritage-image">
+                        <img src="images/red fort.jpg" alt="Red Fort">
+                        <div class="unesco-badge">UNESCO</div>
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Red Fort</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹500 for foreigners, ₹35 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 9:30 AM - 4:30 PM (Closed on Mondays)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: October to March</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>The Red Fort is a historic fort in Old Delhi that served as the main residence of the Mughal Emperors. Built in 1639 by Emperor Shah Jahan, it is known for its massive enclosing walls of red sandstone.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Golconda Fort -->
+                <div class="heritage-card" id="golconda-fort">
+                    <div class="heritage-image">
+                        <img src="images/golkondda fort.jpg" alt="Golconda Fort">
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Golconda Fort</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹200 for foreigners, ₹15 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 5:30 PM (Open all days)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: October to March</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>Golconda Fort was the capital of the medieval sultanate of the Qutb Shahi dynasty. The fort is known for its acoustic effects - a hand clap at a certain point below the dome at the entrance can be heard at the highest point of the pavilion.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajanta Caves -->
+                <div class="heritage-card" id="ajanta-caves">
+                    <div class="heritage-image">
+                        <img src="images/ajanta caves.jpg" alt="Ajanta Caves">
+                        <div class="unesco-badge">UNESCO</div>
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Ajanta Caves</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Aurangabad, Maharashtra</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹600 for foreigners, ₹40 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 9:00 AM - 5:30 PM (Closed on Mondays)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: November to March</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>The Ajanta Caves are approximately 30 rock-cut Buddhist cave monuments dating from the 2nd century BCE to about 480 CE. The caves include paintings and rock-cut sculptures described as among the finest surviving examples of ancient Indian art.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mysore Palace -->
+                <div class="heritage-card" id="mysore-palace">
+                    <div class="heritage-image">
+                        <img src="images/mysore palace.jpg" alt="Mysore Palace">
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Mysore Palace</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Mysore, Karnataka</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹200 for foreigners, ₹50 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 10:00 AM - 5:30 PM (Open all days)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: October to February</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>The Mysore Palace is a historical palace and the official residence of the Wadiyar dynasty who ruled the Kingdom of Mysore from 1399 to 1950. On Sundays and state holidays, the palace is illuminated by about 100,000 light bulbs.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qutub Minar -->
+                <div class="heritage-card" id="qutub-minar">
+                    <div class="heritage-image">
+                        <img src="images/qutub minar.jpg" alt="Qutub Minar">
+                        <div class="unesco-badge">UNESCO</div>
+                    </div>
+                    <div class="heritage-details">
+                        <h3>Qutub Minar</h3>
+                        <div class="heritage-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Delhi</p>
+                            <p><i class="fas fa-rupee-sign"></i> ₹600 for foreigners, ₹35 for Indians</p>
+                            <p><i class="fas fa-clock"></i> 7:00 AM - 5:00 PM (Open all days)</p>
+                            <p><i class="fas fa-sun"></i> Best Season: October to March</p>
+                        </div>
+                        <div class="heritage-description">
+                            <p>The Qutub Minar is a minaret and victory tower that forms part of the Qutub complex. It is a UNESCO World Heritage Site and has survived for 800 years. The tower is 73 meters tall with 379 steps leading to the top.</p>
+                        </div>
+                        <div class="heritage-actions">
+                            <a href="#" class="btn btn-outline">View Details</a>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Interactive Heritage Map</h2>
+            <div class="map-container">
+                <iframe id="heritage-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7539925.681398767!2d73.87036255!3d20.593684!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1663012345678!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant Floating Button -->
+    <div class="voice-assistant-floating">
+        <button id="voice-assistant-btn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-assistant-popup">
+            <div class="voice-assistant-header">
+                <h3>AI Voice Assistant</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="voice-assistant-body">
+                <div class="voice-messages">
+                    <div class="assistant-message">
+                        <p>Hello! I'm your Heritage Travel Assistant. How can I help you plan your journey through India?</p>
+                    </div>
+                </div>
+                <div class="voice-input">
+                    <button id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Hold to speak</span>
+                    </button>
+                    <input type="text" placeholder="Type your message..." id="text-input">
+                    <button id="send-text">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking-generator.js"></script>
+    <script>
+        // Heritage Sites Page Specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filters = document.querySelectorAll('select[id$="-filter"]');
+            const heritageCards = document.querySelectorAll('.heritage-card');
+            
+            filters.forEach(filter => {
+                filter.addEventListener('change', applyFilters);
+            });
+            
+            function applyFilters() {
+                const stateFilter = document.getElementById('state-filter').value;
+                const unescoFilter = document.getElementById('unesco-filter').value;
+                const monumentFilter = document.getElementById('monument-filter').value;
+                const priceFilter = document.getElementById('price-filter').value;
+                
+                heritageCards.forEach(card => {
+                    let showCard = true;
+                    
+                    // This is a simplified filter implementation
+                    // In a real application, you would have data attributes on each card
+                    // and filter based on those attributes
+                    
+                    // Example for UNESCO filter
+                    if (unescoFilter !== 'all') {
+                        const hasUnescoBadge = card.querySelector('.unesco-badge') !== null;
+                        if ((unescoFilter === 'unesco' && !hasUnescoBadge) || 
+                            (unescoFilter === 'non-unesco' && hasUnescoBadge)) {
+                            showCard = false;
+                        }
+                    }
+                    
+                    // Apply visibility
+                    if (showCard) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Booking functionality with instant booking ID generation
+            const bookButtons = document.querySelectorAll('.heritage-actions .btn-primary');
+            
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const card = this.closest('.heritage-card');
+                    const heritageName = card.querySelector('h3').textContent;
+                    const priceText = card.querySelector('.heritage-info p:nth-child(2)').textContent;
+                    
+                    // Get booking data from button attributes
+                    const bookingType = this.getAttribute('data-type') || 'HERITAGE';
+                    const destination = this.getAttribute('data-destination') || heritageName.substring(0, 4).toUpperCase();
+                    
+                    // Create a booking with site information
+                    const booking = createBooking({
+                        type: bookingType,
+                        destination: destination,
+                        date: new Date().toISOString().split('T')[0],
+                        timeSlot: '10:00 AM - 12:00 PM',
+                        visitors: {
+                            adults: 2,
+                            children: 1,
+                            seniors: 0
+                        },
+                        amount: priceText.match(/₹([\d,]+)/)[1].replace(',', ''),
+                        currency: 'INR',
+                        customerName: 'Demo User',
+                        customerEmail: 'user@example.com',
+                        customerPhone: '+91 98765 43210',
+                        status: 'CONFIRMED',
+                        siteName: heritageName
+                    });
+                    
+                    // Generate QR code
+                    booking.qrCodeUrl = generateQRCodeUrl(booking.id);
+                    
+                    // Redirect to confirmation page
+                    window.location.href = `booking-confirmation.html?id=${encodeURIComponent(booking.id)}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

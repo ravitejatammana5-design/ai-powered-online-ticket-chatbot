@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Profile Page Specific Styles */
+        .profile-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('https://images.unsplash.com/photo-1524850011238-e3d235c7d4c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .profile-section {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 3px 15px var(--shadow-color);
+            padding: 30px;
+        }
+        
+        .profile-main {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 3px 15px var(--shadow-color);
+            padding: 30px;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--light-gray);
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .profile-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--navy-blue);
+        }
+        
+        .profile-info p {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 4px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-menu a:hover {
+            background-color: rgba(0, 0, 128, 0.1);
+            color: var(--navy-blue);
+        }
+        
+        .profile-menu a.active {
+            background-color: var(--navy-blue);
+            color: var(--white);
+        }
+        
+        .profile-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .profile-tab {
+            display: none;
+        }
+        
+        .profile-tab.active {
+            display: block;
+        }
+        
+        .profile-tab-header {
+            margin-bottom: 30px;
+        }
+        
+        .profile-tab-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--navy-blue);
+            margin-bottom: 10px;
+        }
+        
+        .profile-tab-header p {
+            color: var(--dark-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--navy-blue);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--navy-blue);
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .booking-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .booking-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .booking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .booking-card-title h3 {
+            font-size: 1.2rem;
+            color: var(--navy-blue);
+            margin-bottom: 5px;
+        }
+        
+        .booking-card-title p {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+        
+        .booking-card-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .booking-card-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .booking-detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .booking-detail-label {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+        }
+        
+        .booking-detail-value {
+            font-size: 0.95rem;
+            color: var(--navy-blue);
+            font-weight: 500;
+        }
+        
+        .booking-card-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--navy-blue);
+            color: var(--navy-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--navy-blue);
+            color: var(--white);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: var(--navy-blue);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .booking-card-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="container">
+            <h1>My Profile</h1>
+            <p>Manage your account, bookings, and preferences</p>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <img src="images/pofile pic.png" alt="User Avatar" id="userAvatar">
+                </div>
+                
+                <div class="profile-info">
+                    <h3 id="userName">User Name</h3>
+                    <p id="userEmail">user@example.com</p>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li><a href="#" class="active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" data-tab="bookings"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+                    <li><a href="#" data-tab="profile"><i class="fas fa-user"></i> Edit Profile</a></li>
+                    <li><a href="#" data-tab="preferences"><i class="fas fa-cog"></i> Preferences</a></li>
+                    <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            
+            <!-- Profile Main Content -->
+            <div class="profile-main">
+                <!-- Dashboard Tab -->
+                <div class="profile-tab active" id="dashboard">
+                    <div class="profile-tab-header">
+                        <h2>Dashboard</h2>
+                        <p>Welcome back! Here's an overview of your activity.</p>
+                    </div>
+                    
+                    <div class="dashboard-stats">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <h3>3</h3>
+                                    <p>Upcoming Trips</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <h3>12</h3>
+                                    <p>Heritage Sites Visited</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="stat-card">
+                                    <h3>5</h3>
+                                    <p>Saved Favorites</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-bookings">
+                        <h3>Recent Bookings</h3>
+                        <div class="booking-card">
+                            <div class="booking-card-header">
+                                <div class="booking-card-title">
+                                    <h3>Taj Mahal Visit</h3>
+                                    <p>Heritage Tour</p>
+                                </div>
+                                <div class="booking-card-status status-confirmed">Confirmed</div>
+                            </div>
+                            <div class="booking-card-details">
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Booking ID</span>
+                                    <span class="booking-detail-value">HERITAGE-TAJM-230615-8F4D</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Date</span>
+                                    <span class="booking-detail-value">June 15, 2023</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Visitors</span>
+                                    <span class="booking-detail-value">2 Adults, 1 Child</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Payment</span>
+                                    <span class="booking-detail-value">Paid (₹4,500)</span>
+                                </div>
+                            </div>
+                            <div class="booking-card-actions">
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                                <button class="btn btn-sm btn-primary">Download Ticket</button>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-card">
+                            <div class="booking-card-header">
+                                <div class="booking-card-title">
+                                    <h3>Goa Beach Resort</h3>
+                                    <p>Travel Package</p>
+                                </div>
+                                <div class="booking-card-status status-pending">Pending</div>
+                            </div>
+                            <div class="booking-card-details">
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Booking ID</span>
+                                    <span class="booking-detail-value">TRAVEL-GOA-230720-9E3F</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Date</span>
+                                    <span class="booking-detail-value">July 20-25, 2023</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Guests</span>
+                                    <span class="booking-detail-value">2 Adults</span>
+                                </div>
+                                <div class="booking-detail-item">
+                                    <span class="booking-detail-label">Payment</span>
+                                    <span class="booking-detail-value">Pending (₹25,000)</span>
+                                </div>
+                            </div>
+                            <div class="booking-card-actions">
+                                <button class="btn btn-sm btn-outline">View Details</button>
+                                <button class="btn btn-sm btn-primary">Complete Payment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bookings Tab -->
+                <div class="profile-tab" id="bookings">
+                    <div class="profile-tab-header">
+                        <h2>My Bookings</h2>
+                        <p>View and manage all your bookings.</p>
+                    </div>
+                    
+                    <div class="bookings-filter">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingType">Booking Type</label>
+                                <select id="bookingType">
+                                    <option value="all">All Bookings</option>
+                                    <option value="heritage">Heritage Tours</option>
+                                    <option value="travel">Travel Packages</option>
+                                    <option value="entertainment">Entertainment</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingStatus">Status</label>
+                                <select id="bookingStatus">
+                                    <option value="all">All Status</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="bookingsList">
+                        <!-- Booking cards will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Profile Tab -->
+                <div class="profile-tab" id="profile">
+                    <div class="profile-tab-header">
+                        <h2>Edit Profile</h2>
+                        <p>Update your personal information and account details.</p>
+                    </div>
+                    
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" value="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" value="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" name="email" value="john.doe@example.com" disabled>
+                            <small>Email cannot be changed</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" value="+91 98765 43210">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="3">123 Main Street, Mumbai, Maharashtra, India</textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" value="Mumbai">
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" value="Maharashtra">
+                            </div>
+                            <div class="form-group">
+                                <label for="zipCode">Zip Code</label>
+                                <input type="text" id="zipCode" name="zipCode" value="400001">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+                
+                <!-- Preferences Tab -->
+                <div class="profile-tab" id="preferences">
+                    <div class="profile-tab-header">
+                        <h2>Preferences</h2>
+                        <p>Customize your experience and notification settings.</p>
+                    </div>
+                    
+                    <form id="preferencesForm">
+                        <h3>Email Notifications</h3>
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <input type="checkbox" id="emailBooking" name="emailBooking" checked>
+                                <label for="emailBooking">Booking confirmations and updates</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <input type="checkbox" id="emailPromotions" name="emailPromotions" checked>
+                                <label for="emailPromotions">Promotions and special offers</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <input type="checkbox" id="emailNewsletter" name="emailNewsletter" checked>
+                                <label for="emailNewsletter">Monthly newsletter</label>
+                            </div>
+                        </div>
+                        
+                        <h3>Travel Preferences</h3>
+                        <div class="form-group">
+                            <label for="preferredLanguage">Preferred Language</label>
+                            <select id="preferredLanguage" name="preferredLanguage">
+                                <option value="english" selected>English</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="bengali">Bengali</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="currency">Preferred Currency</label>
+                            <select id="currency" name="currency">
+                                <option value="inr" selected>Indian Rupee (₹)</option>
+                                <option value="usd">US Dollar ($)</option>
+                                <option value="eur">Euro (€)</option>
+                                <option value="gbp">British Pound (£)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Travel Interests (Select all that apply)</label>
+                            <div class="checkbox">
+                                <input type="checkbox" id="interestHeritage" name="interests[]" value="heritage" checked>
+                                <label for="interestHeritage">Heritage & Culture</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="interestAdventure" name="interests[]" value="adventure">
+                                <label for="interestAdventure">Adventure</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="interestFood" name="interests[]" value="food" checked>
+                                <label for="interestFood">Food & Cuisine</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="interestWildlife" name="interests[]" value="wildlife">
+                                <label for="interestWildlife">Wildlife & Nature</label>
+                            </div>
+                            <div class="checkbox">
+                                <input type="checkbox" id="interestSpirituality" name="interests[]" value="spirituality" checked>
+                                <label for="interestSpirituality">Spirituality & Wellness</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Preferences</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                // Redirect to login page if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Parse user data
+            const user = JSON.parse(currentUser);
+            
+            // Update profile information
+            document.getElementById('userName').textContent = `${user.firstName} ${user.lastName}`;
+            document.getElementById('userEmail').textContent = user.email;
+            
+            // Set profile form values
+            if (document.getElementById('firstName')) {
+                document.getElementById('firstName').value = user.firstName || '';
+            }
+            if (document.getElementById('lastName')) {
+                document.getElementById('lastName').value = user.lastName || '';
+            }
+            if (document.getElementById('profileEmail')) {
+                document.getElementById('profileEmail').value = user.email || '';
+            }
+            
+            // Set avatar if available
+            if (user.profilePicture) {
+                document.getElementById('userAvatar').src = user.profilePicture;
+            }
+            
+            // Tab switching functionality
+            const tabLinks = document.querySelectorAll('.profile-menu a[data-tab]');
+            const tabs = document.querySelectorAll('.profile-tab');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and tabs
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding tab
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Load bookings
+            loadBookings();
+            
+            // Form submission handlers
+            const profileForm = document.getElementById('profileForm');
+            if (profileForm) {
+                profileForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveProfileChanges();
+                });
+            }
+            
+            const preferencesForm = document.getElementById('preferencesForm');
+            if (preferencesForm) {
+                preferencesForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    savePreferences();
+                });
+            }
+            
+            // Logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+            }
+        });
+        
+        // Load user bookings
+        function loadBookings() {
+            const bookingsList = document.getElementById('bookingsList');
+            if (!bookingsList) return;
+            
+            // Get bookings from localStorage or create demo bookings
+            let bookings = [];
+            
+            // Try to get bookings from localStorage
+            const storedBookings = localStorage.getItem('userBookings');
+            if (storedBookings) {
+                bookings = JSON.parse(storedBookings);
+            }
+            
+            // If no bookings found, create demo bookings
+            if (!bookings.length) {
+                bookings = [
+                    {
+                        id: 'HERITAGE-TAJM-230615-8F4D',
+                        title: 'Taj Mahal Visit',
+                        type: 'Heritage Tour',
+                        status: 'confirmed',
+                        date: 'June 15, 2023',
+                        visitors: '2 Adults, 1 Child',
+                        payment: 'Paid (₹4,500)'
+                    },
+                    {
+                        id: 'TRAVEL-GOA-230720-9E3F',
+                        title: 'Goa Beach Resort',
+                        type: 'Travel Package',
+                        status: 'pending',
+                        date: 'July 20-25, 2023',
+                        visitors: '2 Adults',
+                        payment: 'Pending (₹25,000)'
+                    },
+                    {
+                        id: 'ENTERTAINMENT-DANCE-230810-7C2B',
+                        title: 'Classical Dance Performance',
+                        type: 'Entertainment',
+                        status: 'confirmed',
+                        date: 'August 10, 2023',
+                        visitors: '2 Adults',
+                        payment: 'Paid (₹2,000)'
+                    }
+                ];
+                
+                // Save demo bookings to localStorage
+                localStorage.setItem('userBookings', JSON.stringify(bookings));
+            }
+            
+            // Clear bookings list
+            bookingsList.innerHTML = '';
+            
+            // Filter bookings based on selected filters
+            const bookingType = document.getElementById('bookingType')?.value || 'all';
+            const bookingStatus = document.getElementById('bookingStatus')?.value || 'all';
+            
+            const filteredBookings = bookings.filter(booking => {
+                const typeMatch = bookingType === 'all' || booking.type.toLowerCase().includes(bookingType.toLowerCase());
+                const statusMatch = bookingStatus === 'all' || booking.status === bookingStatus;
+                return typeMatch && statusMatch;
+            });
+            
+            // Display bookings or empty state
+            if (filteredBookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h3>No Bookings Found</h3>
+                        <p>You don't have any bookings matching the selected filters.</p>
+                        <a href="heritage.html" class="btn btn-primary">Explore Heritage Sites</a>
+                    </div>
+                `;
+            } else {
+                filteredBookings.forEach(booking => {
+                    const bookingCard = document.createElement('div');
+                    bookingCard.className = 'booking-card';
+                    bookingCard.innerHTML = `
+                        <div class="booking-card-header">
+                            <div class="booking-card-title">
+                                <h3>${booking.title}</h3>
+                                <p>${booking.type}</p>
+                            </div>
+                            <div class="booking-card-status status-${booking.status}">${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}</div>
+                        </div>
+                        <div class="booking-card-details">
+                            <div class="booking-detail-item">
+                                <span class="booking-detail-label">Booking ID</span>
+                                <span class="booking-detail-value">${booking.id}</span>
+                            </div>
+                            <div class="booking-detail-item">
+                                <span class="booking-detail-label">Date</span>
+                                <span class="booking-detail-value">${booking.date}</span>
+                            </div>
+                            <div class="booking-detail-item">
+                                <span class="booking-detail-label">Visitors</span>
+                                <span class="booking-detail-value">${booking.visitors}</span>
+                            </div>
+                            <div class="booking-detail-item">
+                                <span class="booking-detail-label">Payment</span>
+                                <span class="booking-detail-value">${booking.payment}</span>
+                            </div>
+                        </div>
+                        <div class="booking-card-actions">
+                            <button class="btn btn-sm btn-outline" onclick="viewBookingDetails('${booking.id}')">View Details</button>
+                            <button class="btn btn-sm btn-primary" onclick="downloadTicket('${booking.id}')">Download Ticket</button>
+                        </div>
+                    `;
+                    bookingsList.appendChild(bookingCard);
+                });
+            }
+            
+            // Add event listeners to filter controls
+            const bookingTypeSelect = document.getElementById('bookingType');
+            const bookingStatusSelect = document.getElementById('bookingStatus');
+            
+            if (bookingTypeSelect) {
+                bookingTypeSelect.addEventListener('change', loadBookings);
+            }
+            
+            if (bookingStatusSelect) {
+                bookingStatusSelect.addEventListener('change', loadBookings);
+            }
+        }
+        
+        // Save profile changes
+        function saveProfileChanges() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const state = document.getElementById('state').value;
+            const zipCode = document.getElementById('zipCode').value;
+            
+            // Get current user data
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            // Update user data
+            const updatedUser = {
+                ...currentUser,
+                firstName,
+                lastName,
+                phone,
+                address,
+                city,
+                state,
+                zipCode
+            };
+            
+            // Save updated user data
+            localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+            
+            // Update displayed name
+            document.getElementById('userName').textContent = `${firstName} ${lastName}`;
+            
+            // Show success message
+            showMessage('Profile updated successfully!', 'success');
+        }
+        
+        // Save preferences
+        function savePreferences() {
+            // Get form values
+            const emailBooking = document.getElementById('emailBooking').checked;
+            const emailPromotions = document.getElementById('emailPromotions').checked;
+            const emailNewsletter = document.getElementById('emailNewsletter').checked;
+            const preferredLanguage = document.getElementById('preferredLanguage').value;
+            const currency = document.getElementById('currency').value;
+            
+            // Get selected interests
+            const interestCheckboxes = document.querySelectorAll('input[name="interests[]"]:checked');
+            const interests = Array.from(interestCheckboxes).map(cb => cb.value);
+            
+            // Get current user data
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            // Update user preferences
+            const updatedUser = {
+                ...currentUser,
+                preferences: {
+                    emailNotifications: {
+                        booking: emailBooking,
+                        promotions: emailPromotions,
+                        newsletter: emailNewsletter
+                    },
+                    preferredLanguage,
+                    currency,
+                    interests
+                }
+            };
+            
+            // Save updated user data
+            localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+            
+            // Show success message
+            showMessage('Preferences saved successfully!', 'success');
+        }
+        
+        // View booking details
+        function viewBookingDetails(bookingId) {
+            // In a real app, this would navigate to a booking details page
+            console.log('Viewing booking details for:', bookingId);
+            
+            // For demo, show a message
+            showMessage(`Viewing details for booking ${bookingId}`, 'info');
+        }
+        
+        // Download ticket
+        function downloadTicket(bookingId) {
+            // In a real app, this would generate and download a ticket
+            console.log('Downloading ticket for:', bookingId);
+            
+            // For demo, show a message
+            showMessage(`Ticket for booking ${bookingId} is being prepared for download`, 'info');
+        }
+        
+        // Logout function
+        function logout() {
+            // Clear user data from localStorage
+            localStorage.removeItem('currentUser');
+            
+            // Redirect to home page
+            window.location.href = 'index.html';
+        }
+        
+        // Show message
+        function showMessage(message, type = 'info') {
+            // Check if a message container already exists
+            let messageContainer = document.querySelector('.profile-message');
+            
+            // If not, create one
+            if (!messageContainer) {
+                messageContainer = document.createElement('div');
+                messageContainer.className = 'profile-message';
+                
+                // Add styles
+                messageContainer.style.position = 'fixed';
+                messageContainer.style.top = '20px';
+                messageContainer.style.right = '20px';
+                messageContainer.style.padding = '15px 20px';
+                messageContainer.style.borderRadius = '5px';
+                messageContainer.style.boxShadow = '0 3px 10px rgba(0,0,0,0.2)';
+                messageContainer.style.zIndex = '1000';
+                messageContainer.style.transition = 'all 0.3s ease';
+                
+                document.body.appendChild(messageContainer);
+            }
+            
+            // Set message content and style based on type
+            messageContainer.textContent = message;
+            
+            // Set color based on message type
+            if (type === 'error') {
+                messageContainer.style.backgroundColor = '#f8d7da';
+                messageContainer.style.color = '#721c24';
+                messageContainer.style.borderLeft = '4px solid #f5c6cb';
+            } else if (type === 'success') {
+                messageContainer.style.backgroundColor = '#d4edda';
+                messageContainer.style.color = '#155724';
+                messageContainer.style.borderLeft = '4px solid #c3e6cb';
+            } else {
+                messageContainer.style.backgroundColor = '#cce5ff';
+                messageContainer.style.color = '#004085';
+                messageContainer.style.borderLeft = '4px solid #b8daff';
+            }
+            
+            // Show the message
+            messageContainer.style.display = 'block';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                messageContainer.style.opacity = '0';
+                setTimeout(() => {
+                    messageContainer.style.display = 'none';
+                    messageContainer.style.opacity = '1';
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

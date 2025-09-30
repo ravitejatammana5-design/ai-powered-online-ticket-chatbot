@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Travel Booking Page Specific Styles */
+        .travel-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('images/travel-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .tabs-container {
+            margin: 40px 0;
+        }
+        
+        .tabs-nav {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            color: var(--saffron);
+            border-bottom-color: var(--saffron);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .search-form {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .popular-routes {
+            margin-top: 40px;
+        }
+        
+        .route-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .route-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .route-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .route-image {
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .route-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .route-card:hover .route-image img {
+            transform: scale(1.1);
+        }
+        
+        .route-details {
+            padding: 20px;
+        }
+        
+        .route-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .route-title h3 {
+            margin: 0;
+        }
+        
+        .route-price {
+            color: var(--saffron);
+            font-weight: 600;
+        }
+        
+        .route-info {
+            margin-bottom: 20px;
+        }
+        
+        .route-info p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: var(--medium-gray);
+        }
+        
+        .route-info p i {
+            color: var(--saffron);
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .transport-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .transport-option {
+            background-color: var(--light-gray);
+            color: var(--medium-gray);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .transport-option i {
+            margin-right: 5px;
+        }
+        
+        .integration-info {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .integration-info h3 {
+            margin-bottom: 15px;
+        }
+        
+        .integration-info p {
+            margin-bottom: 15px;
+            color: var(--medium-gray);
+        }
+        
+        .integration-info ul {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+        
+        .integration-info ul li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .integration-info ul li i {
+            color: var(--saffron);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs-nav {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1 0 50%;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Travel Header -->
+    <section class="travel-header">
+        <div class="container">
+            <h1>Book Your Travel Across India</h1>
+            <p>Find and book the best travel options for trains, flights, buses, and local transport</p>
+        </div>
+    </section>
+
+    <!-- Tabs Section -->
+    <section class="tabs-container">
+        <div class="container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="train">
+                    <i class="fas fa-train"></i> Train Tickets
+                </button>
+                <button class="tab-btn" data-tab="flight">
+                    <i class="fas fa-plane"></i> Flight Booking
+                </button>
+                <button class="tab-btn" data-tab="bus">
+                    <i class="fas fa-bus"></i> Bus Services
+                </button>
+                <button class="tab-btn" data-tab="local">
+                    <i class="fas fa-taxi"></i> Local Transport
+                </button>
+            </div>
+
+            <!-- Train Tab -->
+            <div class="tab-content active" id="train-tab">
+                <div class="search-form">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="train-from">From</label>
+                                <input type="text" id="train-from" placeholder="Enter city or station">
+                            </div>
+                            <div class="form-group">
+                                <label for="train-to">To</label>
+                                <input type="text" id="train-to" placeholder="Enter city or station">
+                            </div>
+                            <div class="form-group">
+                                <label for="train-date">Date of Journey</label>
+                                <input type="date" id="train-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="train-class">Class</label>
+                                <select id="train-class">
+                                    <option value="">All Classes</option>
+                                    <option value="1A">AC First Class (1A)</option>
+                                    <option value="2A">AC 2 Tier (2A)</option>
+                                    <option value="3A">AC 3 Tier (3A)</option>
+                                    <option value="SL">Sleeper (SL)</option>
+                                    <option value="2S">Second Sitting (2S)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Search Trains</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="popular-routes">
+                    <h2 class="section-title">Popular Train Routes</h2>
+                    <div class="route-cards">
+                        <div class="route-card">
+                            <div class="route-image">
+                                <img src="images/railway 1.jpg" alt="Delhi to Mumbai">
+                            </div>
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Delhi to Mumbai</h3>
+                                    <span class="route-price">from ₹1,200</span>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-clock"></i> 16-19 hours journey</p>
+                                    <p><i class="fas fa-train"></i> Rajdhani Express, Duronto Express</p>
+                                    <p><i class="fas fa-calendar-alt"></i> Daily departures</p>
+                                </div>
+                                <a href="#" class="btn btn-outline">Check Availability</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-image">
+                                <img src="images/chennai railway station.jpg" alt="Bangalore to Chennai">
+                            </div>
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Bangalore to Chennai</h3>
+                                    <span class="route-price">from ₹550</span>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-clock"></i> 5-7 hours journey</p>
+                                    <p><i class="fas fa-train"></i> Shatabdi Express, Double Decker</p>
+                                    <p><i class="fas fa-calendar-alt"></i> Multiple departures daily</p>
+                                </div>
+                                <a href="#" class="btn btn-outline">Check Availability</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-image">
+                                <img src="images/railway 2.jpg" alt="Hyderabad to Vizag">
+                            </div>
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Hyderabad to Vizag</h3>
+                                    <span class="route-price">from ₹800</span>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-clock"></i> 11-13 hours journey</p>
+                                    <p><i class="fas fa-train"></i> Godavari Express, Garib Rath</p>
+                                    <p><i class="fas fa-calendar-alt"></i> Daily departures</p>
+                                </div>
+                                <a href="#" class="btn btn-outline">Check Availability</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="integration-info">
+                    <h3>IRCTC Integration Information</h3>
+                    <p>Our platform is integrated with the Indian Railway Catering and Tourism Corporation (IRCTC) for seamless train ticket booking. Benefits include:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Real-time seat availability and fare information</li>
+                        <li><i class="fas fa-check-circle"></i> Secure payment gateway with multiple options</li>
+                        <li><i class="fas fa-check-circle"></i> E-ticket delivery directly to your email and mobile</li>
+                        <li><i class="fas fa-check-circle"></i> PNR status tracking and journey alerts</li>
+                        <li><i class="fas fa-check-circle"></i> Hassle-free cancellation and refund process</li>
+                    </ul>
+                    <p>Note: You need to have an IRCTC account to complete the booking. If you don't have one, our AI assistant can help you create it.</p>
+                </div>
+            </div>
+
+            <!-- Flight Tab -->
+            <div class="tab-content" id="flight-tab">
+                <div class="search-form">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-from">From</label>
+                                <input type="text" id="flight-from" placeholder="Enter city or airport">
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-to">To</label>
+                                <input type="text" id="flight-to" placeholder="Enter city or airport">
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-depart">Departure Date</label>
+                                <input type="date" id="flight-depart">
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-return">Return Date (Optional)</label>
+                                <input type="date" id="flight-return">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flight-adults">Adults</label>
+                                <select id="flight-adults">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-children">Children</label>
+                                <select id="flight-children">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="flight-class">Class</label>
+                                <select id="flight-class">
+                                    <option value="economy">Economy</option>
+                                    <option value="premium">Premium Economy</option>
+                                    <option value="business">Business</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Search Flights</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="popular-routes">
+                    <h2 class="section-title">Domestic Flight Options</h2>
+                    <div class="route-cards">
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>IndiGo Airlines</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-plane"></i> Largest domestic network in India</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Serves 70+ domestic destinations</p>
+                                    <p><i class="fas fa-suitcase"></i> 15kg check-in baggage allowance</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-utensils"></i> Paid Meals</span>
+                                    <span class="transport-option"><i class="fas fa-wifi"></i> No Wi-Fi</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Flights</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Air India</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-plane"></i> National carrier with extensive network</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Serves 60+ domestic destinations</p>
+                                    <p><i class="fas fa-suitcase"></i> 25kg check-in baggage allowance</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-utensils"></i> Complimentary Meals</span>
+                                    <span class="transport-option"><i class="fas fa-wifi"></i> Wi-Fi on select flights</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Flights</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>SpiceJet</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-plane"></i> Budget airline with good connectivity</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Serves 50+ domestic destinations</p>
+                                    <p><i class="fas fa-suitcase"></i> 15kg check-in baggage allowance</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-utensils"></i> Paid Meals</span>
+                                    <span class="transport-option"><i class="fas fa-wifi"></i> No Wi-Fi</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Flights</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bus Tab -->
+            <div class="tab-content" id="bus-tab">
+                <div class="search-form">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bus-from">From</label>
+                                <input type="text" id="bus-from" placeholder="Enter city or bus station">
+                            </div>
+                            <div class="form-group">
+                                <label for="bus-to">To</label>
+                                <input type="text" id="bus-to" placeholder="Enter city or bus station">
+                            </div>
+                            <div class="form-group">
+                                <label for="bus-date">Date of Journey</label>
+                                <input type="date" id="bus-date">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Search Buses</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="popular-routes">
+                    <h2 class="section-title">Interstate Bus Services</h2>
+                    <div class="route-cards">
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Government Operators</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-bus"></i> State Transport Corporations</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Extensive coverage of rural and urban routes</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Economical fares with government subsidies</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-couch"></i> Standard Seating</span>
+                                    <span class="transport-option"><i class="fas fa-snowflake"></i> Non-AC & AC options</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Services</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Private Luxury Operators</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-bus"></i> Premium operators like Volvo, Mercedes</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Focus on major cities and tourist routes</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Premium pricing with luxury amenities</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-bed"></i> Sleeper Options</span>
+                                    <span class="transport-option"><i class="fas fa-snowflake"></i> AC with entertainment</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Services</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Interstate Express Services</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-bus"></i> Fast services with limited stops</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Direct connections between major cities</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Moderate pricing with good amenities</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-couch"></i> Comfortable Seating</span>
+                                    <span class="transport-option"><i class="fas fa-snowflake"></i> AC with refreshments</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Services</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local Transport Tab -->
+            <div class="tab-content" id="local-tab">
+                <div class="search-form">
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="local-city">City</label>
+                                <select id="local-city">
+                                    <option value="">Select City</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="mumbai">Mumbai</option>
+                                    <option value="bangalore">Bangalore</option>
+                                    <option value="chennai">Chennai</option>
+                                    <option value="kolkata">Kolkata</option>
+                                    <option value="hyderabad">Hyderabad</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="local-type">Transport Type</label>
+                                <select id="local-type">
+                                    <option value="all">All Types</option>
+                                    <option value="cab">Cab Services</option>
+                                    <option value="metro">Metro Rail</option>
+                                    <option value="auto">Auto Rickshaw</option>
+                                    <option value="bus">City Bus</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Find Local Transport</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="popular-routes">
+                    <h2 class="section-title">Local Transport Options</h2>
+                    <div class="route-cards">
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Cab Booking</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-taxi"></i> Ola, Uber, and local taxi services</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Available in 100+ cities across India</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Dynamic pricing based on demand and distance</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-car"></i> Multiple car options</span>
+                                    <span class="transport-option"><i class="fas fa-snowflake"></i> AC vehicles</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">Book a Cab</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Metro Information</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-subway"></i> Rapid transit system in major cities</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Delhi, Mumbai, Bangalore, Chennai, Kolkata, Hyderabad</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Affordable fares with smart card options</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-clock"></i> Frequent service</span>
+                                    <span class="transport-option"><i class="fas fa-snowflake"></i> AC coaches</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">View Metro Maps</a>
+                            </div>
+                        </div>
+
+                        <div class="route-card">
+                            <div class="route-details">
+                                <div class="route-title">
+                                    <h3>Auto Rickshaw Rates</h3>
+                                </div>
+                                <div class="route-info">
+                                    <p><i class="fas fa-taxi"></i> Traditional three-wheeler transport</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> Available in all cities and towns</p>
+                                    <p><i class="fas fa-rupee-sign"></i> Metered fares in major cities, negotiable elsewhere</p>
+                                </div>
+                                <div class="transport-options">
+                                    <span class="transport-option"><i class="fas fa-user-friends"></i> Up to 3 passengers</span>
+                                    <span class="transport-option"><i class="fas fa-wind"></i> Open air travel</span>
+                                </div>
+                                <a href="#" class="btn btn-outline">Check Fare Charts</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant Floating Button -->
+    <div class="voice-assistant-floating">
+        <button id="voice-assistant-btn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-assistant-popup">
+            <div class="voice-assistant-header">
+                <h3>AI Voice Assistant</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="voice-assistant-body">
+                <div class="voice-messages">
+                    <div class="assistant-message">
+                        <p>Hello! I'm your Heritage Travel Assistant. How can I help you plan your journey through India?</p>
+                    </div>
+                </div>
+                <div class="voice-input">
+                    <button id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Hold to speak</span>
+                    </button>
+                    <input type="text" placeholder="Type your message..." id="text-input">
+                    <button id="send-text">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking-generator.js"></script>
+    <script>
+        // Travel Booking Page Specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab Navigation
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and contents
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding tab content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId + '-tab').classList.add('active');
+                });
+            });
+            
+            // Form Submission with booking generation
+            const searchForms = document.querySelectorAll('.search-form form');
+            
+            searchForms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const tabId = this.closest('.tab-content').id;
+                    let bookingType;
+                    let destination = "";
+                    
+                    // Set booking type based on transport tab
+                    switch(tabId) {
+                        case 'train-tab':
+                            bookingType = 'TRAVEL_TRAIN';
+                            destination = document.getElementById('train-from').value + ' to ' + document.getElementById('train-to').value;
+                            break;
+                        case 'flight-tab':
+                            bookingType = 'TRAVEL_FLIGHT';
+                            destination = document.getElementById('flight-from').value + ' to ' + document.getElementById('flight-to').value;
+                            break;
+                        case 'bus-tab':
+                            bookingType = 'TRAVEL_BUS';
+                            destination = document.getElementById('bus-from').value + ' to ' + document.getElementById('bus-to').value;
+                            break;
+                        case 'local-tab':
+                            bookingType = 'TRAVEL_LOCAL';
+                            destination = document.getElementById('local-city').value;
+                            break;
+                        default:
+                            bookingType = 'TRAVEL_GENERIC';
+                            destination = 'DEMO';
+                    }
+                    
+                    // Create booking data
+                    const bookingData = {
+                        type: bookingType,
+                        destination: destination.substring(0, 4).toUpperCase(),
+                        date: new Date().toISOString().split('T')[0],
+                        timeSlot: '10:00 AM',
+                        visitors: {
+                            adults: 1,
+                            children: 0,
+                            seniors: 0
+                        },
+                        amount: '1,500',
+                        currency: 'INR',
+                        customerName: 'Demo User',
+                        customerEmail: 'user@example.com',
+                        customerPhone: '+91 98765 43210',
+                        status: 'CONFIRMED'
+                    };
+                    
+                    // Create booking and redirect to confirmation page
+                    try {
+                        const booking = createBooking(bookingData);
+                        const qrCodeUrl = generateQRCodeUrl(booking.id);
+                        window.location.href = `booking-confirmation.html?id=${encodeURIComponent(booking.id)}`;
+                    } catch (error) {
+                        console.error('Booking error:', error);
+                        alert(`Booking failed: ${error.message}`);
+                    }
+                });
+            });
+            
+            // Route Card Actions with booking generation
+            const routeButtons = document.querySelectorAll('.route-card .btn');
+            
+            routeButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const routeCard = this.closest('.route-card');
+                    const routeName = routeCard.querySelector('h3').textContent;
+                    const routeParts = routeName.split(' to ');
+                    
+                    // Create booking data
+                    const bookingData = {
+                        type: 'TRAVEL_TRAIN',
+                        destination: (routeParts.length > 1) ? 
+                            (routeParts[0].substring(0, 2) + routeParts[1].substring(0, 2)).toUpperCase() : 
+                            routeName.substring(0, 4).toUpperCase(),
+                        date: new Date().toISOString().split('T')[0],
+                        timeSlot: '10:00 AM',
+                        visitors: {
+                            adults: 1,
+                            children: 0,
+                            seniors: 0
+                        },
+                        amount: routeCard.querySelector('.route-price') ? 
+                            routeCard.querySelector('.route-price').textContent.replace('from ₹', '') : '1,200',
+                        currency: 'INR',
+                        customerName: 'Demo User',
+                        customerEmail: 'user@example.com',
+                        customerPhone: '+91 98765 43210',
+                        status: 'CONFIRMED'
+                    };
+                    
+                    // Create booking and redirect to confirmation page
+                    try {
+                        const booking = createBooking(bookingData);
+                        const qrCodeUrl = generateQRCodeUrl(booking.id);
+                        window.location.href = `booking-confirmation.html?id=${encodeURIComponent(booking.id)}`;
+                    } catch (error) {
+                        console.error('Booking error:', error);
+                        alert(`Booking failed: ${error.message}`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

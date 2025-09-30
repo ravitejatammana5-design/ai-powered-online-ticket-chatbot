@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60">
+  <style>
+    .logo-text { font-family: 'Arial', sans-serif; font-weight: bold; }
+    .primary { fill: #FF6B35; }
+    .secondary { fill: #000080; }
+  </style>
+  <g>
+    <path class="primary" d="M30,10 L50,10 L40,30 Z" />
+    <path class="secondary" d="M20,20 L60,20 L40,50 Z" />
+    <circle class="primary" cx="40" cy="25" r="5" />
+    <text x="70" y="30" class="logo-text secondary" font-size="16">Heritage Travel</text>
+    <text x="70" y="45" class="logo-text primary" font-size="12">Assistant</text>
+  </g>
+</svg>

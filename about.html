@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* About Page Specific Styles */
+        .about-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('https://images.unsplash.com/photo-1524850011238-e3d235c7d4c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .about-section {
+            padding: 60px 0;
+        }
+        
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .about-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--navy-blue);
+        }
+        
+        .about-intro p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--navy-blue);
+        }
+        
+        .about-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .mission-box, .vision-box {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .mission-box h3, .vision-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--navy-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .mission-box h3 i, .vision-box h3 i {
+            margin-right: 10px;
+            color: var(--saffron);
+        }
+        
+        .team-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .team-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--navy-blue);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .team-member {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-photo {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            padding: 20px;
+        }
+        
+        .team-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--navy-blue);
+        }
+        
+        .team-info p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 10px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .team-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--light-gray);
+            color: var(--navy-blue);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background-color: var(--navy-blue);
+            color: var(--white);
+        }
+        
+        .stats-section {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--saffron);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .partners-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .partners-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--navy-blue);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .partner-logo {
+            padding: 20px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 60px;
+        }
+        
+        @media (max-width: 992px) {
+            .about-grid, .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid, .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .team-grid, .stats-grid, .partners-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Header -->
+    <section class="about-header">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Discover the story behind Heritage Travel Assistant</p>
+        </div>
+    </section>
+
+    <!-- About Intro Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-intro">
+                <h2>Your AI-Powered Guide to India's Rich Heritage</h2>
+                <p>Heritage Travel Assistant is a revolutionary platform that combines cutting-edge AI technology with deep cultural expertise to provide travelers with an immersive and authentic experience of India's rich heritage. Our mission is to make India's cultural treasures accessible to everyone while promoting sustainable tourism and preserving these invaluable sites for future generations.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Heritage Travel Team">
+                </div>
+                <div class="about-content">
+                    <h3>Our Story</h3>
+                    <p>Founded in 2020, Heritage Travel Assistant was born from a passion for India's incredible cultural heritage and a vision to transform how people experience it. Our founders, a team of technologists, historians, and travel enthusiasts, recognized the need for a more personalized, informative, and seamless way to explore India's countless historical treasures.</p>
+                    <p>What began as a simple idea has grown into a comprehensive platform that serves thousands of travelers each month, connecting them with India's past while utilizing the latest in AI technology to enhance their journey.</p>
+                    <p>Today, we're proud to be at the forefront of heritage tourism in India, working closely with local communities, government bodies, and conservation organizations to ensure that our services not only benefit travelers but also contribute to the preservation and celebration of India's cultural legacy.</p>
+                </div>
+            </div>
+
+            <div class="mission-vision">
+                <div class="mission-box">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To make India's rich cultural heritage accessible to all through innovative technology, personalized experiences, and sustainable tourism practices that benefit local communities and preserve historical sites.</p>
+                </div>
+                <div class="vision-box">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>To become the world's leading AI-powered platform for heritage tourism, setting new standards for how people discover, experience, and connect with cultural heritage sites globally.</p>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h2>Meet Our Team</h2>
+                <p>Our diverse team of experts is passionate about Indian heritage, technology, and creating exceptional travel experiences.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Rajiv Sharma">
+                        </div>
+                        <div class="team-info">
+                            <h3>Rajiv Sharma</h3>
+                            <p>Founder & CEO</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Priya Patel">
+                        </div>
+                        <div class="team-info">
+                            <h3>Priya Patel</h3>
+                            <p>Chief Technology Officer</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Arun Gupta">
+                        </div>
+                        <div class="team-info">
+                            <h3>Arun Gupta</h3>
+                            <p>Head of Heritage Research</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-photo">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Meera Reddy">
+                        </div>
+                        <div class="team-info">
+                            <h3>Meera Reddy</h3>
+                            <p>Customer Experience Director</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="about-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-sites">500+</div>
+                    <div class="stat-label">Heritage Sites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-users">50,000+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-bookings">100,000+</div>
+                    <div class="stat-label">Bookings Made</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat-cities">200+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="about-container">
+            <h2>Our Partners</h2>
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/d/d5/Archaeological_Survey_of_India_logo.svg" alt="Archaeological Survey of India">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Ministry_of_Tourism_%28India%29_Logo.svg" alt="Ministry of Tourism">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/IRCTC_Logo.svg" alt="IRCTC">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Air_India_Logo.svg" alt="Air India">
+                </div>
+                <div class="partner-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/UNESCO_logo.svg" alt="UNESCO">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant Floating Button -->
+    <div class="voice-assistant-floating">
+        <button id="voice-assistant-btn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-assistant-popup">
+            <div class="voice-assistant-header">
+                <h3>AI Voice Assistant</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="voice-assistant-body">
+                <div class="voice-messages">
+                    <div class="assistant-message">
+                        <p>Hello! I'm your Heritage Travel Assistant. How can I help you learn more about our company?</p>
+                    </div>
+                </div>
+                <div class="voice-input">
+                    <button id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Hold to speak</span>
+                    </button>
+                    <input type="text" placeholder="Type your message..." id="text-input">
+                    <button id="send-text">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking-generator.js"></script>
+    
+    <script>
+        // Animate stats on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const stats = [
+                { id: 'stat-sites', value: 500 },
+                { id: 'stat-users', value: 50000 },
+                { id: 'stat-bookings', value: 100000 },
+                { id: 'stat-cities', value: 200 }
+            ];
+            
+            const animateStats = () => {
+                stats.forEach(stat => {
+                    const element = document.getElementById(stat.id);
+                    let current = 0;
+                    const increment = Math.ceil(stat.value / 50);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= stat.value) {
+                            current = stat.value;
+                            clearInterval(timer);
+                        }
+                        element.textContent = current.toLocaleString() + '+';
+                    }, 30);
+                });
+            };
+            
+            // Check if element is in viewport
+            const isInViewport = (element) => {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+            };
+            
+            // Trigger animation when stats section is in viewport
+            const statsSection = document.querySelector('.stats-section');
+            let animated = false;
+            
+            window.addEventListener('scroll', () => {
+                if (!animated && isInViewport(statsSection)) {
+                    animateStats();
+                    animated = true;
+                }
+            });
+            
+            // Check on load as well
+            if (isInViewport(statsSection)) {
+                animateStats();
+                animated = true;
+            }
+        });
+    </script>
+</body>
+</html>

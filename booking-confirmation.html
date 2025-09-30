@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Heritage Travel Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Booking Confirmation Page Specific Styles */
+        .confirmation-header {
+            background: linear-gradient(rgba(0, 0, 128, 0.7), rgba(0, 0, 128, 0.7)), url('https://images.unsplash.com/photo-1524850011238-e3d235c7d4c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .confirmation-success {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .confirmation-success i {
+            font-size: 60px;
+            color: #138808; /* Green from Indian flag */
+            margin-bottom: 20px;
+        }
+        
+        .booking-id {
+            background-color: var(--light-gray);
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .booking-id h3 {
+            margin: 0;
+            color: var(--dark-gray);
+        }
+        
+        .booking-id p {
+            margin: 5px 0 0 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--saffron);
+        }
+        
+        .booking-details {
+            margin-bottom: 30px;
+        }
+        
+        .booking-details h3 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            flex: 0 0 200px;
+            font-weight: 500;
+            color: var(--medium-gray);
+        }
+        
+        .detail-value {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .qr-code img {
+            max-width: 200px;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+        }
+        
+        .payment-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .payment-status.success {
+            background-color: rgba(19, 136, 8, 0.1);
+            color: #138808;
+        }
+        
+        .payment-status.pending {
+            background-color: rgba(255, 107, 53, 0.1);
+            color: var(--saffron);
+        }
+        
+        .payment-status i {
+            margin-right: 10px;
+        }
+        
+        .instructions {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .instructions ul li {
+            margin-bottom: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .action-buttons .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-buttons .btn i {
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-container {
+                padding: 20px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                flex: 0 0 auto;
+                margin-bottom: 5px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                <h1>Heritage Travel Assistant</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="heritage.html">Heritage Sites</a></li>
+                    <li><a href="travel.html">Travel Booking</a></li>
+                    <li><a href="entertainment.html">Entertainment</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Confirmation Header -->
+    <section class="confirmation-header">
+        <div class="container">
+            <h1>Booking Confirmation</h1>
+            <p>Your booking has been successfully confirmed</p>
+        </div>
+    </section>
+
+    <!-- Confirmation Details -->
+    <section class="confirmation-container">
+        <div class="confirmation-success">
+            <i class="fas fa-check-circle"></i>
+            <h2>Thank You for Your Booking!</h2>
+            <p>Your reservation has been confirmed. A confirmation email has been sent to your registered email address.</p>
+        </div>
+
+        <div class="booking-id">
+            <h3>Booking Reference ID</h3>
+            <p>HTA-23110587</p>
+        </div>
+
+        <div class="booking-details">
+            <h3>Booking Details</h3>
+            <div class="detail-row">
+                <div class="detail-label">Booking Type</div>
+                <div class="detail-value">Heritage Site Visit</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Destination</div>
+                <div class="detail-value">Taj Mahal, Agra</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Date of Visit</div>
+                <div class="detail-value">November 15, 2023</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Time Slot</div>
+                <div class="detail-value">10:00 AM - 12:00 PM</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Number of Visitors</div>
+                <div class="detail-value">2 Adults, 1 Child</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Guide Service</div>
+                <div class="detail-value">Yes (English Speaking)</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label">Total Amount</div>
+                <div class="detail-value">₹3,500</div>
+            </div>
+        </div>
+
+        <div class="qr-code">
+            <h3>Entry QR Code</h3>
+            <p>Please show this QR code at the entrance</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=HTA-23110587-TAJMAHAL-15112023" alt="Booking QR Code">
+        </div>
+
+        <div class="payment-status success">
+            <i class="fas fa-check-circle"></i>
+            <span>Payment Successful</span>
+        </div>
+
+        <div class="instructions">
+            <h3>Important Instructions</h3>
+            <ul>
+                <li>Please arrive at least 30 minutes before your scheduled time slot.</li>
+                <li>Carry a valid photo ID proof for all visitors above 12 years of age.</li>
+                <li>Outside food and beverages are not allowed inside the monument premises.</li>
+                <li>Photography is allowed, but tripods and professional equipment require special permission.</li>
+                <li>Please follow all guidelines provided by the Archaeological Survey of India.</li>
+                <li>In case of any changes or cancellations, please contact us at least 24 hours before the scheduled visit.</li>
+            </ul>
+        </div>
+
+        <div class="action-buttons">
+            <a href="#" class="btn btn-primary" onclick="window.print(); return false;">
+                <i class="fas fa-print"></i> Print Ticket
+            </a>
+            <a href="#" class="btn btn-outline">
+                <i class="fas fa-envelope"></i> Email Ticket
+            </a>
+            <a href="index.html" class="btn btn-outline">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/new logo.jpg" alt="Heritage Travel Assistant Logo">
+                    <h3>Heritage Travel Assistant</h3>
+                    <p>Your AI-powered guide to India's rich cultural heritage and travel experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="heritage.html">Heritage Sites</a></li>
+                            <li><a href="travel.html">Travel Booking</a></li>
+                            <li><a href="entertainment.html">Entertainment</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="blog.html">Travel Blog</a></li>
+                            <li><a href="faq.html">FAQs</a></li>
+                            <li><a href="terms.html">Terms & Conditions</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-column">
+                        <h4>Contact Us</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Tourism Road, New Delhi, India</li>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> info@heritagetravel.ai</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Heritage Travel Assistant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Assistant Floating Button -->
+    <div class="voice-assistant-floating">
+        <button id="voice-assistant-btn">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <div class="voice-assistant-popup">
+            <div class="voice-assistant-header">
+                <h3>AI Voice Assistant</h3>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="voice-assistant-body">
+                <div class="voice-messages">
+                    <div class="assistant-message">
+                        <p>Hello! I'm your Heritage Travel Assistant. How can I help you plan your journey through India?</p>
+                    </div>
+                </div>
+                <div class="voice-input">
+                    <button id="start-recording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Hold to speak</span>
+                    </button>
+                    <input type="text" placeholder="Type your message..." id="text-input">
+                    <button id="send-text">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice-assistant.js"></script>
+    <script src="js/booking-generator.js"></script>
+    
+    <script>
+        // For demo purposes, generate a booking ID immediately if none exists in URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (!urlParams.get('id')) {
+                // Create a demo booking for instant preview
+                const demoBooking = createDemoBooking();
+                displayBookingDetails(demoBooking);
+                
+                // Update URL with the booking ID for sharing
+                const newUrl = window.location.pathname + '?id=' + encodeURIComponent(demoBooking.id);
+                window.history.pushState({path: newUrl}, '', newUrl);
+            }
+        });
+    </script>
+</body>
+</html>
